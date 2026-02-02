@@ -6,11 +6,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface PortalSectionProps {
   imageUrl: string;
-  index: number;
   title?: string;
+  isLast?: boolean;
 }
 
-export function PortalSection({ imageUrl, index, title }: PortalSectionProps) {
+export function PortalSection({ imageUrl, title, isLast }: PortalSectionProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
   const [localProgress, setLocalProgress] = useState(0);
@@ -21,7 +21,8 @@ export function PortalSection({ imageUrl, index, title }: PortalSectionProps) {
     const trigger = ScrollTrigger.create({
       trigger: sectionRef.current,
       start: 'top top',
-      end: 'bottom top',
+      end: isLast ? '+=100%' : 'bottom top',
+      pin: isLast,
       scrub: true,
       onUpdate: (self) => {
         setLocalProgress(self.progress);
@@ -31,7 +32,7 @@ export function PortalSection({ imageUrl, index, title }: PortalSectionProps) {
     return () => {
       trigger.kill();
     };
-  }, []);
+  }, [isLast]);
 
   // Calculate scale: starts at 0.1 (10% size), scales up to 10 (1000%)
   const scale = 0.1 + localProgress * 9.9;
@@ -65,10 +66,9 @@ export function PortalSection({ imageUrl, index, title }: PortalSectionProps) {
       >
         <div
           style={{
-            width: '100vw',
-            height: '100vh',
-            minWidth: '100vw',
-            minHeight: '100vh',
+            width: 'max(100vw, 100vh)',
+            height: 'max(100vw, 100vh)',
+            aspectRatio: '1 / 1',
             backgroundImage: `url(${imageUrl})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
@@ -88,9 +88,12 @@ export function PortalSection({ imageUrl, index, title }: PortalSectionProps) {
             position: 'relative',
             zIndex: 10,
             color: 'white',
-            fontSize: 'clamp(2rem, 5vw, 4rem)',
-            fontWeight: 700,
-            textShadow: '0 2px 20px rgba(0, 0, 0, 0.8)',
+            fontFamily: '"Montserrat", sans-serif',
+            fontSize: 'clamp(2rem, 6vw, 5rem)',
+            fontWeight: 800,
+            letterSpacing: '0.05em',
+            textTransform: 'uppercase',
+            textShadow: '0 4px 30px rgba(0, 0, 0, 0.8)',
             opacity: localProgress < 0.3 ? 1 - localProgress / 0.3 : 0,
             transform: `scale(${1 - localProgress * 0.5})`,
             transition: 'opacity 0.1s ease-out',
@@ -100,20 +103,6 @@ export function PortalSection({ imageUrl, index, title }: PortalSectionProps) {
         </h2>
       )}
 
-      {/* Debug info (optional - can be removed) */}
-      <div
-        style={{
-          position: 'absolute',
-          bottom: 20,
-          left: 20,
-          color: 'white',
-          fontSize: '12px',
-          opacity: 0.5,
-          zIndex: 20,
-        }}
-      >
-        Section {index + 1} | Progress: {(localProgress * 100).toFixed(0)}%
-      </div>
     </section>
   );
 }

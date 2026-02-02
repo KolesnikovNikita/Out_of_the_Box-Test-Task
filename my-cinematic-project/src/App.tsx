@@ -1,9 +1,18 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { HeroSection } from './components/HeroSection';
+import { Header } from './components/Header';
+import { NavigationMenu } from './components/NavigationMenu';
 import { PortalSection } from './components/PortalSection';
+import { OutroSection } from './components/OutroSection';
+import { VisualEffects } from './components/VisualEffects';
 import './App.css';
 
-// Sample images - replace with your own
+gsap.registerPlugin(ScrollTrigger);
+
+// High-quality space images
 const portalImages = [
   'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1920&q=80', // Galaxy
   'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80', // Earth from space
@@ -13,6 +22,7 @@ const portalImages = [
 ];
 
 const sectionTitles = [
+  'Out of the Box',
   'Enter the Void',
   'Beyond Earth',
   'Stellar Dreams',
@@ -21,10 +31,37 @@ const sectionTitles = [
 ];
 
 function App() {
+  const [showHero, setShowHero] = useState(true);
+  const [contentReady, setContentReady] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
 
+  const handleEnter = () => {
+    // Reset scroll to top
+    window.scrollTo(0, 0);
+    setShowHero(false);
+    setContentReady(true);
+  };
+
+  const handleShowHero = () => {
+    setShowHero(true);
+  };
+
+  // Block scroll while Hero is shown
   useEffect(() => {
-    // Initialize Lenis
+    if (showHero) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [showHero]);
+
+  useEffect(() => {
+    if (!contentReady) return;
+
+    // Initialize Lenis after hero is dismissed
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -33,31 +70,103 @@ function App() {
 
     lenisRef.current = lenis;
 
-    // RAF loop for Lenis
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
+    // Sync Lenis with ScrollTrigger
+    lenis.on('scroll', ScrollTrigger.update);
 
-    requestAnimationFrame(raf);
+    // Use GSAP ticker for animation sync
+    const rafCallback = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(rafCallback);
+    gsap.ticker.lagSmoothing(0);
+
+    // Refresh ScrollTrigger after content is ready
+    setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 100);
 
     // Cleanup
     return () => {
       lenis.destroy();
+      gsap.ticker.remove(rafCallback);
     };
-  }, []);
+  }, [contentReady]);
 
   return (
-    <div style={{ minHeight: '500vh', background: '#000' }}>
-      {portalImages.map((imageUrl, index) => (
-        <PortalSection
-          key={index}
-          imageUrl={imageUrl}
-          index={index}
-          title={sectionTitles[index]}
-        />
-      ))}
-    </div>
+    <>
+      {/* Hero Section */}
+      {showHero && <HeroSection onEnter={handleEnter} />}
+
+      {/* Main Content */}
+      <div
+        style={{
+          minHeight: '600vh',
+          background: '#000',
+          opacity: contentReady ? 1 : 0,
+          transition: 'opacity 0.5s ease-out',
+        }}
+      >
+        {/* Header with progress */}
+        <Header visible={contentReady} onShowHero={handleShowHero} />
+
+        {/* Navigation menu */}
+        <NavigationMenu visible={contentReady} sections={sectionTitles} onShowHero={handleShowHero} />
+
+        {/* Portal sections */}
+        {portalImages.map((imageUrl, index) => (
+          <PortalSection
+            key={index}
+            imageUrl={imageUrl}
+            title={sectionTitles[index + 1]}
+            isLast={index === portalImages.length - 1}
+          />
+        ))}
+
+        {/* Outro section */}
+        <OutroSection />
+      </div>
+
+      {/* Visual effects overlay */}
+      <VisualEffects visible={contentReady} />
+
+      {/* Mobile orientation message */}
+      <div
+        className="orientation-message"
+        style={{
+          display: 'none',
+          position: 'fixed',
+          inset: 0,
+          zIndex: 9999,
+          background: '#000',
+          alignItems: 'center',
+          justifyContent: 'center',
+          textAlign: 'center',
+          padding: '2rem',
+        }}
+      >
+        <div>
+          <p
+            style={{
+              fontFamily: '"Inter", sans-serif',
+              fontSize: '1rem',
+              color: 'rgba(255, 255, 255, 0.8)',
+              marginBottom: '1rem',
+            }}
+          >
+            📱
+          </p>
+          <p
+            style={{
+              fontFamily: '"Inter", sans-serif',
+              fontSize: '1rem',
+              color: 'rgba(255, 255, 255, 0.8)',
+            }}
+          >
+            Please rotate your device to portrait mode for the best experience.
+          </p>
+        </div>
+      </div>
+    </>
   );
 }
 
