@@ -8,6 +8,7 @@ import { NavigationMenu } from './components/NavigationMenu';
 import { PortalSection } from './components/PortalSection';
 import { OutroSection } from './components/OutroSection';
 import { VisualEffects } from './components/VisualEffects';
+import { CanvasEffects } from './components/CanvasEffects';
 import './App.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -128,6 +129,9 @@ function App() {
 
       {/* Visual effects overlay */}
       <VisualEffects visible={contentReady} />
+
+      {/* Canvas-based visual effects */}
+      <CanvasEffects visible={contentReady} />
 
       {/* Mobile orientation message */}
       <div
