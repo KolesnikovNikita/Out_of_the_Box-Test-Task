@@ -6,12 +6,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     // Optimize for production
-    minify: 'terser',
-    terserOptions: {
-      compress: {
-        drop_console: true,
-      },
-    },
+    minify: 'esbuild',
     // Code splitting
     rollupOptions: {
       output: {
@@ -21,6 +16,9 @@ export default defineConfig({
         },
       },
     },
+  },
+  esbuild: {
+    drop: ['console'],
   },
   // For GitHub Pages deployment with custom base path
   // Uncomment and set your repo name if deploying to GitHub Pages:

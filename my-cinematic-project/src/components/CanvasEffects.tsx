@@ -27,7 +27,7 @@ export function CanvasEffects({
   const particleCanvasRef = useRef<HTMLCanvasElement>(null);
   const grainCanvasRef = useRef<HTMLCanvasElement>(null);
   const particlesRef = useRef<Particle[]>([]);
-  const animationFrameRef = useRef<number>();
+  const animationFrameRef = useRef<number | undefined>(undefined);
   const scrollRef = useRef(0);
 
   // Initialize particles
