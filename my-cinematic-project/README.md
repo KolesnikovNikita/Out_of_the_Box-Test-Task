@@ -1,73 +1,85 @@
-# React + TypeScript + Vite
+# Out of the Box Systems — Cinematic Experience
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A cinematic, immersive web experience built with React, TypeScript, and modern web technologies. This project recreates the visual feel of the original "Out of the Box" site using creative alternatives to 3D animation.
 
-Currently, two official plugins are available:
+## Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Run locally with `npm run dev` and open http://localhost:5173
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Visual Effects
+- **Video Background** — High-quality looping video with seamless crossfade transitions
+- **WebGL Shaders** — Procedural noise, chromatic aberration, and distortion effects
+- **Canvas Particles** — Floating, pulsing star-like particles
+- **Film Grain** — Cinematic grain overlay at 24fps
+- **CSS Effects** — Scanlines, vignette, and ambient glow
 
-## Expanding the ESLint configuration
+### Interactions
+- **Smooth Scrolling** — Powered by Lenis for buttery-smooth scroll
+- **GSAP Animations** — ScrollTrigger-based portal zoom effects
+- **Parallax Sections** — Space-themed image sections with depth
+- **Navigation Menu** — Slide-out menu with section links
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Technical Highlights
+- React 19 + TypeScript
+- Vite for fast development and builds
+- @react-three/fiber for WebGL integration
+- GSAP + ScrollTrigger for animations
+- Lenis for smooth scrolling
+- Fully responsive design
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Getting Started
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+```bash
+# Install dependencies
+npm install
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Start development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Project Structure
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── assets/           # Video and media files
+├── components/
+│   ├── Header.tsx           # Fixed header with progress
+│   ├── HeroSection.tsx      # Entry screen with video background
+│   ├── NavigationMenu.tsx   # Slide-out navigation
+│   ├── PortalSection.tsx    # Scrollable portal sections
+│   ├── OutroSection.tsx     # Final section
+│   ├── VideoBackground.tsx  # Seamless video loop component
+│   ├── WebGLEffects.tsx     # Shader-based visual effects
+│   ├── CanvasEffects.tsx    # Particle system and film grain
+│   └── VisualEffects.tsx    # CSS overlay effects
+├── App.tsx           # Main application
+├── App.css           # Global styles
+└── main.tsx          # Entry point
+```
+
+## Creative Solutions
+
+Instead of replicating the original 3D animation, this project combines multiple techniques:
+
+1. **Video Background** — Cinematic loop on the hero section
+2. **WebGL Shaders** — Real-time procedural effects that respond to scroll
+3. **Layered Effects** — Multiple overlays create depth and atmosphere
+4. **Smooth Transitions** — GSAP-powered animations throughout
+
+## Browser Support
+
+- Chrome/Edge (recommended)
+- Firefox
+- Safari
+
+## License
+
+MIT

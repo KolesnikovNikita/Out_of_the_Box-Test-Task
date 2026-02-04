@@ -1,5 +1,9 @@
 import { useRef, useEffect, useState } from 'react';
 import { gsap } from 'gsap';
+import { VideoBackground } from './VideoBackground';
+
+// Video from assets
+import heroVideo from '../assets/854228-hd_1920_1080_30fps.mp4';
 
 interface HeroSectionProps {
   onEnter: () => void;
@@ -85,7 +89,15 @@ export function HeroSection({ onEnter }: HeroSectionProps) {
         pointerEvents: isExiting ? 'none' : 'auto',
       }}
     >
-      {/* Animated background */}
+      {/* Video background */}
+      <VideoBackground
+        visible={true}
+        src={heroVideo}
+        overlay={true}
+        overlayOpacity={0.5}
+      />
+
+      {/* Animated gradient overlay */}
       <div
         style={{
           position: 'absolute',
@@ -93,6 +105,7 @@ export function HeroSection({ onEnter }: HeroSectionProps) {
           background:
             'radial-gradient(ellipse at center, rgba(30, 30, 60, 0.4) 0%, transparent 70%)',
           animation: 'pulse 4s ease-in-out infinite',
+          zIndex: 3,
         }}
       />
 

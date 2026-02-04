@@ -9,6 +9,7 @@ import { PortalSection } from './components/PortalSection';
 import { OutroSection } from './components/OutroSection';
 import { VisualEffects } from './components/VisualEffects';
 import { CanvasEffects } from './components/CanvasEffects';
+import { WebGLEffects } from './components/WebGLEffects';
 import './App.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -34,6 +35,7 @@ const sectionTitles = [
 function App() {
   const [showHero, setShowHero] = useState(true);
   const [contentReady, setContentReady] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const lenisRef = useRef<Lenis | null>(null);
 
   const handleEnter = () => {
@@ -71,8 +73,11 @@ function App() {
 
     lenisRef.current = lenis;
 
-    // Sync Lenis with ScrollTrigger
-    lenis.on('scroll', ScrollTrigger.update);
+    // Sync Lenis with ScrollTrigger and track progress
+    lenis.on('scroll', (e: { progress: number; }) => {
+      ScrollTrigger.update();
+      setScrollProgress(e.progress);
+    });
 
     // Use GSAP ticker for animation sync
     const rafCallback = (time: number) => {
@@ -132,6 +137,9 @@ function App() {
 
       {/* Canvas-based visual effects */}
       <CanvasEffects visible={contentReady} />
+
+      {/* WebGL shader effects */}
+      <WebGLEffects visible={contentReady} scrollProgress={scrollProgress} />
 
       {/* Mobile orientation message */}
       <div
