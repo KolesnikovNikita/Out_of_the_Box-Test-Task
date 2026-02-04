@@ -65,19 +65,6 @@ export function Header({ visible, onShowHero }: HeaderProps) {
         >
           Out of the Box
         </div>
-
-        {/* Progress percentage */}
-        <div
-          style={{
-            fontFamily: '"Inter", sans-serif',
-            fontSize: '0.75rem',
-            fontWeight: 500,
-            letterSpacing: '0.1em',
-            color: 'rgba(255, 255, 255, 0.7)',
-          }}
-        >
-          {Math.round(scrollProgress * 100)}%
-        </div>
       </header>
 
       {/* Progress bar */}
