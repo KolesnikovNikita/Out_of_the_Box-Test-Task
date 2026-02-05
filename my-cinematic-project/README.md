@@ -4,7 +4,9 @@ A cinematic, immersive web experience built with React, TypeScript, and modern w
 
 ## Live Demo
 
-Run locally with `npm run dev` and open http://localhost:5173
+**Deployed:** https://out-of-the-box-test-task.vercel.app/
+
+Or run locally with `npm run dev` and open http://localhost:5173
 
 ## Features
 
@@ -20,6 +22,8 @@ Run locally with `npm run dev` and open http://localhost:5173
 - **GSAP Animations** — ScrollTrigger-based portal zoom effects
 - **Parallax Sections** — Space-themed image sections with depth
 - **Navigation Menu** — Slide-out menu with section links
+- **Header Navigation** — Clickable logo returns to welcome screen
+- **HeroSection Link** — "Out of the Box" menu item navigates to welcome page
 
 ### Technical Highlights
 - React 19 + TypeScript
@@ -49,18 +53,19 @@ npm run preview
 
 ```
 src/
-├── assets/           # Video and media files
 ├── components/
-│   ├── Header.tsx           # Fixed header with progress
-│   ├── HeroSection.tsx      # Entry screen with video background
-│   ├── NavigationMenu.tsx   # Slide-out navigation
-│   ├── PortalSection.tsx    # Scrollable portal sections
+│   ├── Header.tsx           # Fixed header with progress bar and clickable logo
+│   ├── HeroSection.tsx      # Welcome screen with Enter button
+│   ├── NavigationMenu.tsx   # Slide-out navigation with HeroSection link
+│   ├── PortalSection.tsx    # Scroll-animated circular portal images
 │   ├── OutroSection.tsx     # Final section
+│   ├── VisualEffects.tsx    # CSS overlay effects (grain, scanlines)
+│   ├── ImagePreloader.tsx   # Image preloading utility
+│   ├── TunnelContext.tsx    # React context for tunnel state
 │   ├── VideoBackground.tsx  # Seamless video loop component
 │   ├── WebGLEffects.tsx     # Shader-based visual effects
-│   ├── CanvasEffects.tsx    # Particle system and film grain
-│   └── VisualEffects.tsx    # CSS overlay effects
-├── App.tsx           # Main application
+│   └── CanvasEffects.tsx    # Particle system and film grain
+├── App.tsx           # Main application with Lenis scroll
 ├── App.css           # Global styles
 └── main.tsx          # Entry point
 ```

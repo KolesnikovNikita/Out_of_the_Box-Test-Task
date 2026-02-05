@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect, useState, useMemo } from 'react';
 import { gsap } from 'gsap';
 import { VideoBackground } from './VideoBackground';
 
@@ -9,12 +9,27 @@ interface HeroSectionProps {
   onEnter: () => void;
 }
 
+// Generate particle data outside render
+function generateParticles(count: number) {
+  return Array.from({ length: count }, () => ({
+    width: Math.random() * 3 + 1,
+    height: Math.random() * 3 + 1,
+    left: Math.random() * 100,
+    top: Math.random() * 100,
+    duration: Math.random() * 10 + 10,
+    delay: Math.random() * 10,
+  }));
+}
+
 export function HeroSection({ onEnter }: HeroSectionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const [isExiting, setIsExiting] = useState(false);
+  
+  // Generate particles once
+  const particles = useMemo(() => generateParticles(20), []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -198,19 +213,19 @@ export function HeroSection({ onEnter }: HeroSectionProps) {
 
       {/* Floating particles */}
       <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}>
-        {[...Array(20)].map((_, i) => (
+        {particles.map((p, i) => (
           <div
             key={i}
             style={{
               position: 'absolute',
-              width: Math.random() * 3 + 1 + 'px',
-              height: Math.random() * 3 + 1 + 'px',
+              width: p.width + 'px',
+              height: p.height + 'px',
               background: 'rgba(255, 255, 255, 0.5)',
               borderRadius: '50%',
-              left: Math.random() * 100 + '%',
-              top: Math.random() * 100 + '%',
-              animation: `float ${Math.random() * 10 + 10}s linear infinite`,
-              animationDelay: `-${Math.random() * 10}s`,
+              left: p.left + '%',
+              top: p.top + '%',
+              animation: `float ${p.duration}s linear infinite`,
+              animationDelay: `-${p.delay}s`,
             }}
           />
         ))}
